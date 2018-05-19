@@ -16,3 +16,4 @@ Right now, the gradle tasks are:
 * [Launch4jExeTemplateTask](https://github.com/alessandroscarlatti/launch4j-gradle-plugin/issues/1)
 * [Launch4jDistributionTemplateTask](https://github.com/alessandroscarlatti/launch4j-gradle-plugin/issues/2)
 * [ReleaseTemplateTask](https://github.com/alessandroscarlatti/launch4j-gradle-plugin/issues/3)
+
