@@ -2,7 +2,7 @@ You want to create a great-looking distributable exe quickly.  This is now easil
 
 # How to Use
 
-Pull in the dependency.  For the time being this would be from a repo in your project source code.  The repo should be in Maven format.  Just unzip the jar into your repo directory.
+*Pull in the dependency.*  For the time being this would be from a repo in your project source code.  The repo should be in Maven format.  Just unzip the jar into your repo directory.
 
 ```
 buildscript {
@@ -17,6 +17,16 @@ buildscript {
     }
 }
 ```
+
+> You will need the `jcenter()` repository in order to download the plugin dependencies.
+
+*Configure an exe build.*  This can be as simple as 
+```
+task basicExe(type: Launch4jTemplateTask) {
+}
+```
+
+
 
 Example syntax:
 ```
