@@ -1,3 +1,23 @@
+You want to create a great-looking distributable exe quickly.  This is now easily configurable with the `Launch4jTemplateTask` Gradle task.
+
+# How to Use
+
+Pull in the dependency.  For the time being this would be from a repo in your project source code.  The repo should be in Maven format.  Just unzip the jar into your repo directory.
+
+```
+buildscript {
+    repositories {
+        jcenter()
+        maven {
+            url "C:/Users/pc/my-project-repo/lib"
+        }
+    }
+    dependencies {
+        classpath 'com.scarlatti:launch4j-gradle-plugin:+'
+    }
+}
+```
+
 Example syntax:
 ```
 task communityDisributionGuiExe(type: Launch4jExeTemplateTask) {
