@@ -1,31 +1,44 @@
-You want to create a great-looking distributable exe quickly.  This is now easily configurable with the `Launch4jTemplateTask` Gradle task.
+You want to create a great-looking distributable exe quickly.  This is now easy to set up with the `Launch4jTemplateTask` Gradle task.
 
 # How to Use
 
-*Pull in the dependency.*  For the time being this would be from a repo in your project source code.  The repo should be in Maven format.  Just unzip the jar into your repo directory.
+*Pull in the dependency.*  Right now, this takes more effort than using the plugin itself, believe it or not! 
+
+For the time being this would be from a repo in your project source code.  The repo should be in Maven format, so just unzip the jar into a directory in your project, say `/lib`.
 
 ```
 buildscript {
     repositories {
         jcenter()
         maven {
-            url "C:/Users/pc/my-project-repo/lib"
+            url "./lib"  // this is a relative URL so that the dependency is portable.
         }
     }
     dependencies {
         classpath 'com.scarlatti:launch4j-gradle-plugin:+'
     }
 }
+
+apply plugin: 'java'  // and other plugins...
+apply plugin: 'com.scarlatti.launch4j.integration'
+
 ```
 
 > You will need the `jcenter()` repository in order to download the plugin dependencies.
 
-*Configure an exe build.*  This can be as simple as 
+*Configure an exe build.*  If you are producing an executable jar via the `jar` task this can be as simple as 
 ```
 task basicExe(type: Launch4jTemplateTask) {
 }
 ```
 
+When you run this task you should now have an exe waiting for you in `/build/launch4j/basicExe/basicExe.exe`.
+
+That's it!
+
+# Configurations
+
+Of course, there are several properties to the task that can be configured.
 
 
 Example syntax:
