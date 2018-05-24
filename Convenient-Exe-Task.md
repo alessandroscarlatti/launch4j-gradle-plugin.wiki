@@ -29,6 +29,7 @@ apply plugin: 'com.scarlatti.launch4j.integration'
 *Configure an exe build.*  If you are producing an executable jar via the `jar` task this can be as simple as 
 ```
 import com.scarlatti.launch4j.Launch4jTemplateTask
+
 task basicExe(type: Launch4jTemplateTask) {
 }
 ```
