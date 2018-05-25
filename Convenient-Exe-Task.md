@@ -1,12 +1,12 @@
-You want to create a great-looking distributable exe quickly.  This is now easy to set up with the `Launch4jTemplateTask` Gradle task.
+You want to package your jar as a great-looking exe quickly.  This is easier than ever with the `Launch4jTemplateTask` Gradle task.
 
 # How to Use
 
-*Pull in the dependency.*
+## Pull in the dependency.
 ```
 buildscript {
     repositories {
-        jcenter()
+        jcenter()  // for plugin dependencies
         maven {
             url "https://dl.bintray.com/alessandroscarlatti/maven"
         }
@@ -18,53 +18,42 @@ buildscript {
 
 apply plugin: 'java'  // and other plugins...
 apply plugin: 'com.scarlatti.launch4j.integration'
-
 ```
 
-> You will need the `jcenter()` repository in order to download the plugin dependencies.
-
-*Configure an exe build.*  If you are producing an executable jar via the `jar` task this can be as simple as 
+## Configure an exe
+If your build produces an executable jar this can be extremely simple.
 ```
 import com.scarlatti.launch4j.Launch4jTemplateTask
 
-task basicExe(type: Launch4jTemplateTask) {
+task simpleExe(type: Launch4jTemplateTask) {
+}
+```
+Go ahead and run the `simpleExe` task. You should now have an exe waiting for you at `/build/launch4j/basicExe/basicExe.exe`.
+
+That's it.
+
+## Congratulations!
+
+## Add an Icon
+The `Launch4jTemplateTask` takes an opinionated view on providing resources, such as an icon.  You may provide an icon (.ico) file at `/exe/icon.ico` and the task will automatically use it for the exe.
+
+## Add a Splash Screen
+You may provide an splash (.bmp only) file at `/exe/splash.bmp` and the task will automatically use it for the exe.
+
+## Expert Options
+Of course, properties of the actual Launch4j task can be configured.
+```
+task simpleExe(type: Launch4jExeTemplateTask) {
+
+    // configure the actual launch4j task
+    // more details at https://github.com/TheBoegl/gradle-launch4j
+    config {
+        companyName = "My Awesome Company"
+    }
 }
 ```
 
-When you run this task you should now have an exe waiting for you in `/build/launch4j/basicExe/basicExe.exe`.
+> The Launch4j plugin [documentation](https://github.com/TheBoegl/gradle-launch4j) provides details on all the configuration options available.
 
-That's it!
-
-# Configurations
-
-Of course, there are several properties to the task that can be configured.
-
-
-Example syntax:
-```
-task communityDisributionGuiExe(type: Launch4jExeTemplateTask) {
-	resourcesDir = "/release/community/gui"
-
-        // configure the actual launch4j task
-	config {
-		myCustomProperty = "someCustomValue"
-		dependsOn someCustomJarTask
-		copyConfigurable = someCustomJarTask.outputs.files
-	}
-}
-```
 
 Properties: https://github.com/alessandroscarlatti/launch4j-gradle-plugin/blob/rewrite_syntax/docs.csv
-
-An exe build with launch4j needs several resource files, such as an icon, splash, manifest, for example.  This task will take an opinionated approach that all of these files should be in a single directory, with conventional names.  However, those files should be able to be overriden by configuration of the actual launch4j task.
-
-Property | Function | Notes
--|-|-
-iconPath | |
-splashPath | |
-manifestPath | |
-propertiesPath | |
-
-Configurable via the above, in addition to:
-
-`resourcesDir(String resourceDir)` (plus overloads)
