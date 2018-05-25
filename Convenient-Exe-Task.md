@@ -2,20 +2,17 @@ You want to create a great-looking distributable exe quickly.  This is now easy 
 
 # How to Use
 
-*Pull in the dependency.*  Right now, this takes more effort than using the plugin itself, believe it or not! 
-
-For the time being this would be from a repo in your project source code.  The repo should be in Maven format, so just unzip the jar into a directory in your project, say `/lib`.
-
+*Pull in the dependency.*
 ```
 buildscript {
     repositories {
         jcenter()
         maven {
-            url "./lib"  // this is a relative URL so that the dependency is portable.
+            url "https://dl.bintray.com/alessandroscarlatti/maven"
         }
     }
     dependencies {
-        classpath 'com.scarlatti:launch4j-gradle-plugin:+'
+        classpath 'com.scarlatti:launch4j-gradle-plugin:1.0.1'
     }
 }
 
